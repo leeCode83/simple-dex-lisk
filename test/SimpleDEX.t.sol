@@ -87,12 +87,12 @@ contract SimpleDEXTest is Test {
     }
 
     function test_CompleteScenario() public {
-        // console.log("=== Complete DEX Scenario ===");
+        console.log("=== Complete DEX Scenario ===");
 
         // Alice adds liquidity
         vm.prank(alice);
         uint256 liquidity = dex.addLiquidity(CAMP_AMOUNT, USDC_AMOUNT);
-        // console.log("Alice LP tokens:", liquidity);
+        console.log("Alice LP tokens:", liquidity);
 
         // Bob swaps
         uint256 swapAmount = 50 * 10**18;
@@ -100,12 +100,11 @@ contract SimpleDEXTest is Test {
 
         vm.prank(bob);
         dex.swapAforB(swapAmount, expectedOut);
-        // console.log("Bob swapped 50 CAMP for", expectedOut / 10**6, "USDC");
+        console.log("Bob swapped 50 CAMP for", expectedOut / 10**6, "USDC");
 
         // Alice removes liquidity
         vm.prank(alice);
         (uint256 campOut, uint256 usdcOut) = dex.removeLiquidity(liquidity / 2);
-        // console.log("Alice removed liquidity:", campOut / 10**18, "CAMP,", usdcOut / 10**6, "USDC");
 
         assertGt(campOut, 0);
         assertGt(usdcOut, 0);
